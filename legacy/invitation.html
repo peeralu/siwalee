@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>งานทำบุญขึ้นบ้านใหม่ · สีวลี บางนา</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Great+Vibes&family=Noto+Serif+Thai:wght@300;400;600;700&family=Sarabun:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --cream: #FAFAF7;
+      --bg: #F3F0EA;
+      --ink: #1A1A1A;
+      --mid: #555550;
+      --muted: #999990;
+      --muted2: #C8C8C0;
+      --border: #E5E2DC;
+      --gold: #C4A96B;
+      --gold2: #EEE4CC;
+      --green: #5A8A4A;
+      --sky: #87CEDB;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Sarabun', sans-serif;
+      color: var(--ink);
+    }
+
+    /* ════════════════════════
+       NAV
+    ════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      background: rgba(255, 255, 255, 0);
+      transition: background .4s, box-shadow .4s;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    nav.scrolled {
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 1px 0 var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, .85);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    nav.scrolled a {
+      color: var(--mid);
+    }
+
+    nav.scrolled a:hover {
+      color: var(--ink);
+    }
+
+    /* ════════════════════════
+       HERO — full viewport
+    ════════════════════════ */
+    .hero {
+      height: 100vh;
+      height: 100svh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: #2A3028;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 65%;
+      transition: transform .1s ease-out;
+    }
+
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top,
+          rgba(15, 15, 10, .80) 0%,
+          rgba(15, 15, 10, .35) 45%,
+          rgba(15, 15, 10, .10) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px 48px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .65);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: clamp(32px, 8vw, 52px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(28px, 7vw, 44px);
+      color: rgba(255, 255, 255, .75);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .hero-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      color: rgba(255, 255, 255, .85);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      padding: 8px 20px;
+      border-radius: 99px;
+      margin-bottom: 32px;
+    }
+
+    .hero-scroll {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, .45);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .hero-scroll:hover {
+      color: rgba(255, 255, 255, .75);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, .5), transparent);
+      animation: slideDown 2s ease infinite;
+    }
+
+    @keyframes slideDown {
+
+      0%,
+      100% {
+        transform: scaleY(1);
+        transform-origin: top
+      }
+
+      50% {
+        transform: scaleY(.6);
+        transform-origin: top
+      }
+    }
+
+    /* ════════════════════════
+       INTRO EDITORIAL
+    ════════════════════════ */
+    .intro {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100vh;
+      height: 100svh;
+    }
+
+    .intro-left {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+      display: block;
+    }
+
+    /* p2 hidden on desktop — shown on mobile only */
+    .intro-p2 {
+      display: none;
+    }
+
+    .intro-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 52px;
+      gap: 24px;
+    }
+
+    .intro-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--gold2);
+      padding-bottom: 8px;
+      width: fit-content;
+    }
+
+    .intro-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .intro-heading em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .intro-body {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.9;
+    }
+
+    .intro-date-block {
+      border-left: 3px solid var(--gold);
+      padding-left: 16px;
+    }
+
+    .intro-date-block .idb-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .intro-date-block .idb-val {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ════════════════════════
+       PHOTO STRIP (3 wide)
+    ════════════════════════ */
+    .strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      background: var(--bg);
+    }
+
+    .strip-cell {
+      position: relative;
+      overflow: hidden;
+      height: 240px;
+      cursor: pointer;
+      background: var(--border);
+    }
+
+    .strip-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+
+    .strip-cell:hover img {
+      transform: scale(1.07);
+    }
+
+    .strip-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background .3s;
+    }
+
+    .strip-cell:hover .strip-cell-overlay {
+      background: rgba(0, 0, 0, .15);
+    }
+
+    /* ════════════════════════
+       COLLAGE (editorial asymmetric)
+    ════════════════════════ */
+    .collage {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      grid-template-rows: 280px 240px;
+      gap: 3px;
+      background: var(--bg);
+    }
+
+    .col-cell {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--border);
+    }
+
+    .col-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+
+    .col-cell:hover img {
+      transform: scale(1.06);
+    }
+
+    .col-cell.tall {
+      grid-row: 1 / 3;
+    }
+
+    .col-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background .3s;
+    }
+
+    .col-cell:hover .col-overlay {
+      background: rgba(0, 0, 0, .15);
+    }
+
+    /* ════════════════════════
+       SECTIONS (shared)
+    ════════════════════════ */
+    .section {
+      padding: 52px 28px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      padding: 52px 28px;
+    }
+
+    .sec-tag {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .sec-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .ruled {
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ════════════════════════
+       TIMELINE
+    ════════════════════════ */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tl-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 44px;
+      flex-shrink: 0;
+    }
+
+    .tl-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      color: var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+    }
+
+    .tl-line {
+      width: 1px;
+      flex: 1;
+      min-height: 16px;
+      background: linear-gradient(to bottom, var(--border), transparent);
+      margin: 6px 0;
+    }
+
+    .tl-right {
+      padding: 10px 0 28px;
+    }
+
+    .tl-row:last-child .tl-right {
+      padding-bottom: 0;
+    }
+
+    .tl-time {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .tl-event {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tl-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    /* ════════════════════════
+       RSVP
+    ════════════════════════ */
+    .rsvp-wrap {
+      background: var(--cream);
+    }
+
+    .counter-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .c-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink);
+      transform: translateY(-10px);
+    }
+
+    .c-info {
+      padding-bottom: 0;
+    }
+
+    .c-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .c-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-top: 3px;
+    }
+
+    .c-pips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .pip {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn .35s cubic-bezier(.34, 1.56, .64, 1) both;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      border-radius: 0;
+      transition: border-color .2s;
+      margin-bottom: 14px;
+    }
+
+    .rsvp-input::placeholder {
+      color: var(--muted2);
+    }
+
+    .rsvp-input:focus {
+      border-color: var(--gold);
+    }
+
+    .rsvp-input.shake {
+      animation: shake .3s ease;
+      border-color: #C0392B;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0)
+      }
+
+      20%,
+      60% {
+        transform: translateX(-5px)
+      }
+
+      40%,
+      80% {
+        transform: translateX(5px)
+      }
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      width: 52px;
+      height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sarabun', sans-serif;
+      transition: background .15s;
+    }
+
+    .step-btn:hover {
+      background: var(--gold2);
+    }
+
+    .step-mid {
+      flex: 1;
+      text-align: center;
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .step-unit {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-yes,
+    .btn-no {
+      flex: 1;
+      padding: 15px;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-yes {
+      background: var(--ink);
+      color: var(--white);
+      border: 1.5px solid var(--ink);
+    }
+
+    .btn-yes:hover {
+      background: #333;
+      transform: translateY(-1px);
+    }
+
+    .btn-no {
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-no:hover {
+      border-color: var(--muted);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .confirm-box {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      animation: fadeUp .4s ease both;
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .success-dialog {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, .42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+      z-index: 200;
+    }
+
+    .success-dialog.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .success-dialog__panel {
+      width: min(100%, 380px);
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, .16);
+      text-align: center;
+    }
+
+    .success-dialog__title {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .success-dialog__text {
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .success-dialog__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes fadeUp {
+      from {
+        transform: translateY(12px);
+        opacity: 0
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    .cf-icon {
+      font-size: 40px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .cf-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .cf-msg {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-weight: 300;
+      display: block;
+    }
+
+    .cf-badge {
+      display: none;
+      margin-top: 14px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 22px;
+    }
+
+    .btn-edit {
+      display: inline-block;
+      margin-top: 14px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 12px;
+      padding: 6px 18px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .btn-edit:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ════════════════════════
+       GALLERY MASONRY
+    ════════════════════════ */
+    .gallery-bg {
+      background: var(--bg);
+      padding: 3px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 11fr 3fr 3fr 3fr;
+      grid-template-rows: 320px 200px;
+      gap: 3px;
+    }
+
+    .g-cell {
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: var(--border);
+    }
+
+    /* p21 — tall left, spans both rows */
+    .g-cell:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    /* p22 — wide top right */
+    .g-cell:nth-child(2) {
+      grid-column: 2 / 5;
+      grid-row: 1;
+    }
+
+    /* p13, p18, p15 — 3 small bottom right */
+    .g-cell:nth-child(3) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .g-cell:nth-child(4) {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .g-cell:nth-child(5) {
+      grid-column: 4;
+      grid-row: 2;
+    }
+
+    .g-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .g-cell:hover img {
+      transform: scale(1.06);
+    }
+
+    .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: background .3s;
+    }
+
+    .g-cell:hover .g-overlay {
+      background: rgba(0, 0, 0, .15);
+    }
+
+    /* ════════════════════════
+       VENUE
+    ════════════════════════ */
+    .venue-card {
+      border: 1.5px solid var(--border);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--white);
+    }
+
+    .venue-emoji {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .venue-name {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .venue-addr {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ════════════════════════
+       FOOTER (photo bg)
+    ════════════════════════ */
+    .footer {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(.45);
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 60px 28px;
+    }
+
+    .footer-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 52px;
+      color: #fff;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .75);
+      line-height: 2.2;
+      font-weight: 300;
+    }
+
+    .footer-saathu {
+      display: inline-block;
+      margin-top: 16px;
+      border: 1px solid rgba(255, 255, 255, .35);
+      color: rgba(255, 255, 255, .75);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 8px 24px;
+    }
+
+    /* ════════════════════════
+       LIGHTBOX
+    ════════════════════════ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10, 8, 5, .94);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 680px);
+      max-height: 88vh;
+      object-fit: contain;
+      animation: zoomIn .25s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(.85);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-close:hover {
+      background: rgba(255, 255, 255, .22);
+    }
+
+    .lb-prev,
+    .lb-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s;
+    }
+
+    .lb-prev {
+      left: 16px;
+    }
+
+    .lb-next {
+      right: 16px;
+    }
+
+    .lb-prev:hover,
+    .lb-next:hover {
+      background: rgba(255, 255, 255, .22);
+    }
+
+    /* ════════════════════════
+       ADMIN
+    ════════════════════════ */
+    .admin-panel {
+      display: none;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .admin-panel.show {
+      display: block;
+    }
+
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .admin-head-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .btn-clear {
+      background: none;
+      border: 1px solid #ECA49A;
+      color: #C0392B;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 11px;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+
+    .rsvp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rsvp-entry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .rsvp-entry.yes {
+      border-left: 3px solid var(--gold);
+    }
+
+    .rsvp-entry.no {
+      border-left: 3px solid #ECA49A;
+    }
+
+    .entry-name {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .entry-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+    }
+
+    .entry-chip.yes {
+      background: var(--gold2);
+      color: #7A6030;
+    }
+
+    .entry-chip.no {
+      background: #FDF0EE;
+      color: #C0392B;
+    }
+
+    .no-rsvp {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted2);
+      padding: 20px;
+      font-weight: 300;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    /* ════════════════════════
+       PORTRAIT-ONLY OVERLAY
+    ════════════════════════ */
+    #rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 32px;
+    }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      #rotate-overlay {
+        display: flex;
+      }
+    }
+
+    .rotate-icon {
+      font-size: 52px;
+      animation: rotateHint 2s ease-in-out infinite;
+    }
+
+    @keyframes rotateHint {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      40% {
+        transform: rotate(-90deg);
+      }
+
+      60% {
+        transform: rotate(-90deg);
+      }
+    }
+
+    .rotate-title {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .rotate-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+
+      /* ── Intro: stack photo on top, text below ── */
+      .intro {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: unset;
+      }
+
+      .intro-left {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        height: 65vw;
+        max-height: 340px;
+      }
+
+      .intro-p1 {
+        object-position: center 70%;
+      }
+
+      .intro-p2 {
+        display: block;
+        object-position: center 40%;
+      }
+
+      .intro-right {
+        padding: 36px 28px 40px;
+        gap: 16px;
+        justify-content: flex-start;
+      }
+
+      .intro-heading {
+        font-size: 26px;
+      }
+
+      /* ── Script text: shorter, no wrap ── */
+      .intro-right [style*="Great Vibes"] {
+        font-size: 26px !important;
+        line-height: 1.3 !important;
+      }
+
+      /* ── Strip: smaller height ── */
+      .strip-cell {
+        height: 28vw;
+        min-height: 100px;
+      }
+
+      /* ── Collage: 2-col equal, no tall span ── */
+      .collage {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 44vw 35vw;
+      }
+
+      .col-cell.tall {
+        grid-row: unset;
+      }
+
+      .collage .col-cell:last-child {
+        grid-column: 1 / 3;
+      }
+
+      /* ── Gallery: p21 full-width top, 2x2 bottom ── */
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 56vw 36vw 36vw;
+      }
+
+      .g-cell:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1;
+      }
+
+      .g-cell:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .g-cell:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .g-cell:nth-child(4) {
+        grid-column: 1;
+        grid-row: 3;
+      }
+
+      .g-cell:nth-child(5) {
+        grid-column: 2;
+        grid-row: 3;
+      }
+
+      /* ── Sections: tighter padding ── */
+      .section {
+        padding: 36px 20px;
+      }
+
+      .section-full {
+        padding: 36px 20px;
+      }
+
+      .c-num {
+        font-size: 52px;
+      }
+
+      /* ── Footer script ── */
+      .footer-script {
+        font-size: 40px;
+      }
+
+      /* ── Map section mobile ── */
+      .map-section {
+        padding: 48px 20px;
+      }
+
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .map-left {
+        padding: 32px 24px 28px;
+      }
+
+      .map-frame {
+        height: 260px;
+      }
+    }
+
+    /* ══ MAP SECTION ══ */
+    .map-section {
+      background: var(--bg);
+      padding: 80px 40px;
+    }
+
+    .map-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .10);
+    }
+
+    .map-left {
+      background: var(--white);
+      padding: 48px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .map-pin-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--gold2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .map-pin-icon svg {
+      color: var(--gold);
+    }
+
+    .map-title {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .map-addr {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .map-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--gold2);
+      margin: 4px 0;
+    }
+
+    .map-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: none;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      padding: 12px 26px;
+      border-radius: 100px;
+      white-space: nowrap;
+      width: fit-content;
+      transition: background .2s, transform .15s;
+    }
+
+    .map-btn:hover {
+      background: #b09558;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Portrait-only overlay -->
+  <div id="rotate-overlay">
+    <div class="rotate-icon">📱</div>
+    <div class="rotate-title">กรุณาหมุนหน้าจอ</div>
+    <div class="rotate-sub">เว็บไซต์นี้ออกแบบสำหรับ<br>การแสดงผลในแนวตั้งเท่านั้น</div>
+  </div>
+
+  <!-- ════════════════════
+  INTRO EDITORIAL
+════════════════════ -->
+  <section class="intro" id="intro">
+    <div class="intro-left">
+      <img src="img/p1.jpg" alt="บ้านใหม่" class="intro-p1" />
+      <img src="img/p2.jpg" alt="บ้านใหม่" class="intro-p2" />
+    </div>
+    <div class="intro-right">
+      <h2 class="intro-heading">งานทำบุญ<br>ขึ้นบ้านใหม่</h2>
+      <div
+        style="font-family:'Great Vibes',cursive;font-size:32px;color:var(--gold);line-height:1.2;margin-bottom:4px;">
+        Siwalee Bangna km.13</div>
+      <p class="intro-body">
+        ขอเชิญท่านและครอบครัว<br>
+        ร่วมงานทำบุญขึ้นบ้านใหม่<br>
+        เพื่อเป็นสิริมงคลแก่บ้านและครอบครัว
+      </p>
+      <div class="intro-date-block">
+        <div class="idb-label">วันและเวลา</div>
+        <div class="idb-val">วันเสาร์ที่ 18 กรกฎาคม พ.ศ. 2569</div>
+        <div class="idb-val" style="font-size:13px;font-weight:400;color:var(--muted);margin-top:3px">เริ่ม 09:30 น.
+          เป็นต้นไป</div>
+      </div>
+      <div class="intro-date-block" style="margin-top:14px">
+        <div class="idb-label">สถานที่</div>
+        <div class="idb-val">หมู่บ้านสีวลี บางนา กม.13</div>
+        <div class="idb-val" style="font-size:13px;font-weight:400;color:var(--muted);margin-top:3px">บ้านเลขที่ 495/9
+          ซอย 1</div>
+      </div>
+    </div>
+  </section>
+  <!-- ════════════════════
+  HERO
+════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="heroBg" style="background-image:url('img/p4.jpg')"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-content">
+      <a class="hero-scroll" href="#rsvp">
+        <div class="scroll-line"></div>
+        scroll
+      </a>
+    </div>
+  </section>
+
+  <!-- ════════════════════
+  RSVP
+════════════════════ -->
+  <div class="ruled"></div>
+  <div class="rsvp-wrap" id="rsvp">
+    <div class="section">
+      <span class="sec-tag">RSVP</span>
+      <h2 class="sec-title">ยืนยัน<br><em>เข้าร่วมงาน</em></h2>
+
+      <div class="counter-block">
+        <div class="c-num" id="cNum">0</div>
+        <div class="c-info">
+          <div class="c-label">ท่าน ยืนยันมาแล้ว</div>
+          <div class="c-sub" id="cSub">รอการตอบรับจากทุกท่าน</div>
+        </div>
+      </div>
+
+      <div id="formArea">
+        <label class="field-label">ชื่อ - นามสกุล</label>
+        <input type="text" class="rsvp-input" id="nameInput" placeholder="ชื่อของคุณ..." />
+
+        <label class="field-label">จำนวนคน (รวมตัวเอง)</label>
+        <div class="stepper">
+          <button class="step-btn" id="btnMinus" type="button">−</button>
+          <div class="step-mid"><span class="step-num" id="stepNum">1</span><span class="step-unit"> ท่าน</span></div>
+          <button class="step-btn" id="btnPlus" type="button">+</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-yes" id="btnYes">✓ มาแน่นอน</button>
+          <button class="btn-no" id="btnNo">ไม่สะดวก</button>
+        </div>
+      </div>
+
+      <div class="confirm-box" id="confirmBox">
+        <span class="cf-name" id="cfName"></span>
+        <span class="cf-msg" id="cfMsg"></span>
+        <span class="cf-badge" id="cfBadge"></span>
+        <br><button class="btn-edit" id="btnBack">← กลับ</button>
+      </div>
+
+      <div class="success-dialog" id="successDialog" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+        <div class="success-dialog__panel">
+          <div class="success-dialog__title" id="successTitle">ส่งข้อมูลสำเร็จ</div>
+          <div class="success-dialog__text">ขอบคุณสำหรับการยืนยันเข้าร่วมงานค่ะ เราได้รับข้อมูลของคุณเรียบร้อยแล้ว</div>
+          <button type="button" class="success-dialog__button" id="successDialogClose">ปิด</button>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="adminPanel">
+        <div class="admin-head">
+          <span class="admin-head-lbl">รายชื่อผู้ยืนยัน</span>
+          <button class="btn-clear" id="btnClear">ล้างทั้งหมด</button>
+        </div>
+        <div class="rsvp-list" id="rsvpList"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- STRIP 3 -->
+  <div class="strip">
+    <div class="strip-cell" onclick="openLb('img/p9.jpg',0)"><img src="img/p9.jpg" alt="" />
+      <div class="strip-cell-overlay"></div>
+    </div>
+    <div class="strip-cell" onclick="openLb('img/p10.jpg',1)"><img src="img/p10.jpg" alt="" />
+      <div class="strip-cell-overlay"></div>
+    </div>
+    <div class="strip-cell" onclick="openLb('img/p11.jpg',2)"><img src="img/p11.jpg" alt="" />
+      <div class="strip-cell-overlay"></div>
+    </div>
+  </div>
+
+  <!-- COLLAGE 4 -->
+  <div class="collage">
+    <div class="col-cell tall" onclick="openLb('img/p4.jpg',3)"><img src="img/p4.jpg" alt="" />
+      <div class="col-overlay"></div>
+    </div>
+    <div class="col-cell" onclick="openLb('img/p29.jpg',4)"><img src="img/p29.jpg" alt="" />
+      <div class="col-overlay"></div>
+    </div>
+    <div class="col-cell" onclick="openLb('img/p7.jpg',5)"><img src="img/p7.jpg" alt="" />
+      <div class="col-overlay"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════
+  SCHEDULE
+════════════════════ -->
+  <div class="ruled"></div>
+  <div id="schedule" style="background:var(--white)">
+    <div class="section">
+      <span class="sec-tag">Schedule</span>
+      <h2 class="sec-title">กำหนดการ<br><em>วันงาน</em></h2>
+      <div class="timeline">
+        <div class="tl-row">
+          <div class="tl-left">
+            <div class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" width="17" height="17">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-right">
+            <p class="tl-time">09:30 น.</p>
+            <p class="tl-event">จัดเตรียมสถานที่และต้อนรับแขกผู้มีเกียรติ</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-left">
+            <div class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" width="17" height="17">
+                <path d="M12 22c0 0-4-5-4-9a4 4 0 0 1 8 0c0 4-4 9-4 9z" />
+                <path d="M12 22c0 0-5-3-6-7a3 3 0 0 1 4-3c1 1 2 4 2 10z" />
+                <path d="M12 22c0 0 5-3 6-7a3 3 0 0 0-4-3c-1 1-2 4-2 10z" />
+                <line x1="12" y1="22" x2="12" y2="24" />
+              </svg></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-right">
+            <p class="tl-time">10:00 น.</p>
+            <p class="tl-event">อาราธนาพระสงฆ์ เจริญพระพุทธมนต์</p>
+            <p class="tl-sub">นิมนต์พระจากวัดบางพลีใหญ่ (วัดหลวงพ่อโต)</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-left">
+            <div class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" width="17" height="17">
+                <path d="M4 8c0 0 0 8 8 8s8-8 8-8" />
+                <line x1="3" y1="8" x2="21" y2="8" />
+                <line x1="9" y1="16" x2="9" y2="19" />
+                <line x1="15" y1="16" x2="15" y2="19" />
+                <line x1="7" y1="19" x2="17" y2="19" />
+              </svg></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-right">
+            <p class="tl-time">11:00 น.</p>
+            <p class="tl-event">ถวายภัตตาหารเพลแด่พระสงฆ์</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-left">
+            <div class="tl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" width="17" height="17">
+                <line x1="8" y1="2" x2="8" y2="22" />
+                <path d="M6 2v4a2 2 0 0 0 4 0V2" />
+                <line x1="16" y1="2" x2="16" y2="8" />
+                <path d="M14 8s-1 2-1 5 1 4 3 4" />
+                <line x1="16" y1="17" x2="16" y2="22" />
+              </svg></div>
+          </div>
+          <div class="tl-right">
+            <p class="tl-time">12:00 น.</p>
+            <p class="tl-event">ขอเชิญแขกผู้มีเกียรติร่วมรับประทานอาหารกลางวัน</p>
+            <p class="tl-sub">ร่วมกันอย่างอบอุ่น</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════
+  GALLERY
+════════════════════ -->
+  <div class="ruled"></div>
+  <div id="gallery" style="background:var(--white); padding: 40px 0 3px">
+    <div class="section" style="padding-bottom: 24px">
+    </div>
+    <div class="gallery-bg">
+      <div class="gallery-grid">
+        <!-- p21: tall left, spans both rows -->
+        <div class="g-cell" onclick="openLb('img/h5.jpg',0)"><img src="img/h5.jpg" alt="" />
+          <div class="g-overlay"></div>
+        </div>
+        <!-- p22: wide top right -->
+        <div class="g-cell" onclick="openLb('img/p18.jpg',1)"><img src="img/p18.jpg" alt="" />
+          <div class="g-overlay"></div>
+        </div>
+        <!-- 3 small bottom right -->
+        <div class="g-cell" onclick="openLb('img/p22.jpg',2)"><img src="img/p22.jpg" alt="" />
+          <div class="g-overlay"></div>
+        </div>
+        <div class="g-cell" onclick="openLb('img/p27.JPG',3)"><img src="img/p27.JPG?v=2" alt="" />
+          <div class="g-overlay"></div>
+        </div>
+        <div class="g-cell" onclick="openLb('img/p21.jpg',4)"><img src="img/p21.jpg" alt="" />
+          <div class="g-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ════════════════════
+  MAP
+════════════════════ -->
+  <section class="map-section" id="location">
+    <div class="map-inner">
+      <span class="sec-tag" style="display:block;text-align:center;margin-bottom:8px;">Location</span>
+      <h2 class="sec-title" style="text-align:center;margin-bottom:36px;">แผนที่<br><em>การเดินทาง</em></h2>
+      <div class="map-layout">
+        <div class="map-left">
+          <div>
+            <div class="map-pin-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div class="map-title">สีวลี บางนา กม.13</div>
+            <div class="map-divider"></div>
+            <div class="map-addr">495/9 ซ.1 หมู่บ้านสีวลี<br>บางนา-ตราด กม.13<br>บางนา กรุงเทพมหานคร</div>
+          </div>
+          <a class="map-btn" href="https://maps.app.goo.gl/G1PuVRrTyUs8u6pZ8?g_st=ic" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            เปิดแผนที่
+          </a>
+        </div>
+        <iframe class="map-frame" src="https://maps.google.com/maps?q=Siwalee+Bangna+km+13&output=embed&z=15"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════
+  FOOTER
+════════════════════ -->
+  <footer class="footer">
+    <div class="footer-bg" style="background-image:url('img/p11.jpg')"></div>
+    <div class="footer-content">
+      <span class="footer-script">สาธุ</span>
+      <p class="footer-text">ขอเชิญท่านและครอบครัว<br>ร่วมอนุโมทนาบุญขึ้นบ้านใหม่<br>เป็นมิ่งมงคลแก่บ้านและครอบครัว</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" onclick="closeLb()">✕</button>
+    <button class="lb-prev" onclick="lbStep(-1)">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb-next" onclick="lbStep(1)">›</button>
+  </div>
+
+  <script>
+    /* ── Nav: dark on white sections, light when hero is in view ── */
+    const nav = document.getElementById('nav');
+    const hero = document.getElementById('home');
+    function updateNav() {
+      if (!nav || !hero) return;
+      const r = hero.getBoundingClientRect();
+      const onHero = r.top <= 40 && r.bottom > 40;
+      nav.classList.toggle('scrolled', !onHero);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    /* ── Lightbox ── */
+    const allPhotos = ['img/p9.jpg', 'img/p10.jpg', 'img/p11.jpg', 'img/p4.jpg', 'img/p29.jpg', 'img/p7.jpg', 'img/h5.jpg', 'img/p18.jpg', 'img/p22.jpg', 'img/p27.JPG', 'img/p21.jpg'];
+    let lbIdx = 0;
+    function openLb(src) {
+      lbIdx = Math.max(0, allPhotos.indexOf(src));
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function lbStep(d) {
+      lbIdx = (lbIdx + d + allPhotos.length) % allPhotos.length;
+      document.getElementById('lbImg').src = allPhotos[lbIdx];
+    }
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target === document.getElementById('lightbox')) closeLb();
+    });
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') lbStep(-1);
+      if (e.key === 'ArrowRight') lbStep(1);
+    });
+
+    /* ── RSVP ── */
+    const LIST_KEY = 'b_list6', MINE_KEY = 'b_mine6';
+    const API_URL = 'https://online-node-api.onrender.com/guest';
+    const getList = () => { try { return JSON.parse(localStorage.getItem(LIST_KEY)) || []; } catch { return []; } };
+    const saveList = l => localStorage.setItem(LIST_KEY, JSON.stringify(l));
+
+    let lastTotal = 0;
+    function animN(el, from, to) {
+      const dur = 600, t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+
+    async function refreshCounterFromAPI() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error();
+        const raw = await res.json();
+        const guests = Array.isArray(raw) ? raw : (raw.data || raw.guests || raw.result || []);
+        const coming = guests.filter(g => g.isComing);
+        const total = coming.reduce((s, g) => s + (g.count || 0), 0);
+        animN(document.getElementById('cNum'), lastTotal, total);
+        lastTotal = total;
+        const notComingCount = guests.filter(g => !g.isComing).reduce((s, g) => s + (g.count || 0), 0);
+        document.getElementById('cSub').textContent =
+          coming.length === 0 ? 'รอการตอบรับจากทุกท่าน'
+            : `ไม่สะดวก ${notComingCount} ท่าน`;
+      } catch (e) {
+        console.error('refreshCounterFromAPI error:', e);
+      }
+    }
+    refreshCounterFromAPI();
+
+    let gCount = 1;
+    const stepEl = document.getElementById('stepNum');
+    document.getElementById('btnMinus').onclick = () => { if (gCount > 1) stepEl.textContent = --gCount; };
+    document.getElementById('btnPlus').onclick = () => { if (gCount < 30) stepEl.textContent = ++gCount; };
+
+    async function postGuest(entry, existingId) {
+      const isEdit = !!existingId;
+      const url = isEdit ? `${API_URL}/${existingId}` : API_URL;
+      const response = await fetch(url, {
+        method: isEdit ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: entry.name, count: entry.count, isComing: entry.yes })
+      });
+      if (!response.ok) throw new Error('Post failed');
+      return response.json();
+    }
+
+    async function submit(isYes) {
+      const nameEl = document.getElementById('nameInput');
+      const name = nameEl.value.trim();
+      if (!name) {
+        nameEl.classList.add('shake'); nameEl.focus();
+        setTimeout(() => nameEl.classList.remove('shake'), 400); return;
+      }
+      const savedMine = localStorage.getItem(MINE_KEY);
+      const existingId = savedMine ? JSON.parse(savedMine).id : null;
+      const entry = { id: existingId || Date.now(), name, yes: isYes, count: gCount };
+      try {
+        await postGuest(entry, existingId);
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองอีกครั้ง');
+        return;
+      }
+      let list = getList().filter(r => r.id !== entry.id && r.name.toLowerCase() !== name.toLowerCase());
+      list.push(entry); saveList(list);
+      localStorage.setItem(MINE_KEY, JSON.stringify(entry));
+      refreshCounterFromAPI(); showConfirm(entry); showSuccessDialog();
+      if (document.getElementById('adminPanel').classList.contains('show')) renderAdmin();
+    }
+    document.getElementById('btnYes').onclick = () => submit(true);
+    document.getElementById('btnNo').onclick = () => submit(false);
+
+    function showSuccessDialog() {
+      document.getElementById('successDialog').classList.add('show');
+    }
+    function closeSuccessDialog() {
+      document.getElementById('successDialog').classList.remove('show');
+    }
+
+    function showConfirm(data) {
+      document.getElementById('formArea').style.display = 'none';
+      const box = document.getElementById('confirmBox');
+      box.className = 'confirm-box show';
+      document.getElementById('cfName').textContent = data.yes ? `ยินดีต้อนรับ ${data.name}!` : `รับทราบแล้วนะคะ ${data.name}`;
+      document.getElementById('cfMsg').innerHTML = data.yes
+        ? 'นัดกันวันเสาร์ที่ 18 กรกฎาคม 2569 นะคะ 🌿'
+        : 'เสียดายที่ไม่ได้พบกัน<br>ขออนุโมทนาบุญด้วยนะคะ';
+      const badge = document.getElementById('cfBadge');
+      badge.textContent = data.yes ? data.count + ' ท่าน' : '';
+      badge.style.display = data.yes ? 'inline-block' : 'none';
+    }
+
+    const mine = localStorage.getItem(MINE_KEY);
+    if (mine) showConfirm(JSON.parse(mine));
+
+    document.getElementById('btnBack').addEventListener('click', () => {
+      localStorage.removeItem(MINE_KEY);
+      document.getElementById('confirmBox').className = 'confirm-box';
+      document.getElementById('formArea').style.display = '';
+      document.getElementById('nameInput').value = '';
+      gCount = 1; stepEl.textContent = 1;
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderAdmin() {
+      const list = getList(), el = document.getElementById('rsvpList');
+      if (!list.length) { el.innerHTML = '<p class="no-rsvp">ยังไม่มีผู้ยืนยันค่ะ</p>'; return; }
+      el.innerHTML = '';
+      [...list].reverse().forEach(r => {
+        const d = document.createElement('div');
+        d.className = `rsvp-entry ${r.yes ? 'yes' : 'no'}`;
+        d.innerHTML = `<span>${r.yes ? '✅' : '❌'}</span>
+        <span class="entry-name">${escapeHtml(r.name)}</span>
+        <span class="entry-chip ${r.yes ? 'yes' : 'no'}">${r.yes ? r.count + ' ท่าน' : 'ไม่สะดวก'}</span>`;
+        el.appendChild(d);
+      });
+    }
+    if (location.search.includes('admin')) {
+      document.getElementById('adminPanel').classList.add('show');
+      renderAdmin();
+    }
+    document.getElementById('btnClear').addEventListener('click', () => {
+      if (confirm('ล้างข้อมูลทั้งหมด?')) {
+        localStorage.removeItem(LIST_KEY); localStorage.removeItem(MINE_KEY);
+        lastTotal = 0; refreshCounterFromAPI(); renderAdmin();
+      }
+    });
+    document.getElementById('successDialogClose').addEventListener('click', closeSuccessDialog);
+  </script>
+</body>
+
+</html>

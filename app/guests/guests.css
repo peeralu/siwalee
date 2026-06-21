@@ -1,0 +1,233 @@
+/* ── Header ── */
+.guests-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 24px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.guests-header .eyebrow {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.guests-header h1 {
+  font-family: 'Noto Serif Thai', serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* ── Stats bar ── */
+.stats {
+  display: flex;
+  gap: 1px;
+  background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--white);
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-num.coming { color: var(--green); }
+.stat-num.not-coming { color: var(--red); }
+.stat-num.total { color: var(--gold); }
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px;
+  color: var(--mid);
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.btn-refresh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px;
+  color: var(--mid);
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.btn-refresh:hover { background: var(--cream); }
+.btn-refresh.spinning svg { animation: spin .7s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── List ── */
+.list-wrap {
+  padding: 0 16px 40px;
+}
+
+.section-title {
+  font-family: 'Noto Serif Thai', serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+  padding: 16px 4px 8px;
+}
+
+.guest-card {
+  background: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  animation: fadeUpCard .3s ease both;
+}
+
+@keyframes fadeUpCard {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.guest-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif Thai', serif;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.guest-avatar.yes {
+  background: #EAF3E7;
+  color: var(--green);
+}
+
+.guest-avatar.no {
+  background: #F7EDED;
+  color: var(--red);
+}
+
+.guest-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.guest-name {
+  font-family: 'Noto Serif Thai', serif;
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guest-status {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.guest-status.yes { color: var(--green); }
+.guest-status.no  { color: var(--red); }
+
+.guest-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 5px 10px;
+  flex-shrink: 0;
+}
+
+.guest-count .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.guest-count .unit {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* ── Empty / Loading state ── */
+.state-box {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--muted);
+}
+
+.state-box svg { margin-bottom: 12px; opacity: .4; }
+
+.state-box p { font-size: 14px; line-height: 1.6; }
+
+/* ── Last updated ── */
+.last-updated {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted2);
+  padding-bottom: 8px;
+}

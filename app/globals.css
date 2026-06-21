@@ -1,0 +1,34 @@
+:root {
+  --white: #FFFFFF;
+  --cream: #FAFAF7;
+  --bg: #F3F0EA;
+  --ink: #1A1A1A;
+  --mid: #555550;
+  --muted: #999990;
+  --muted2: #C8C8C0;
+  --border: #E5E2DC;
+  --gold: #C4A96B;
+  --gold2: #EEE4CC;
+  --green: #5A8A4A;
+  --sky: #87CEDB;
+  --red: #B85555;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Sarabun', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+}

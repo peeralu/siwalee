@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+data
+.git
+.gitignore
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+legacy
+Dockerfile
+.dockerignore
+npm-debug.log*

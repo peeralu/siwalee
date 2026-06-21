@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายชื่อแขก · สีวลี บางนา</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700&family=Noto+Serif+Thai:wght@300;400;600;700&family=Sarabun:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --cream: #FAFAF7;
+      --bg: #F3F0EA;
+      --ink: #1A1A1A;
+      --mid: #555550;
+      --muted: #999990;
+      --muted2: #C8C8C0;
+      --border: #E5E2DC;
+      --gold: #C4A96B;
+      --gold2: #EEE4CC;
+      --green: #5A8A4A;
+      --red: #B85555;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Sarabun', sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .eyebrow {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      font-family: 'Noto Serif Thai', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    /* ── Stats bar ── */
+    .stats {
+      display: flex;
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-box {
+      flex: 1;
+      background: var(--white);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-num.coming { color: var(--green); }
+    .stat-num.not-coming { color: var(--red); }
+    .stat-num.total { color: var(--gold); }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+
+    /* ── Toolbar ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      gap: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 13px;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-refresh {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-family: 'Sarabun', sans-serif;
+      font-size: 13px;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .btn-refresh:hover { background: var(--cream); }
+    .btn-refresh.spinning svg { animation: spin .7s linear infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── List ── */
+    .list-wrap {
+      padding: 0 16px 40px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 16px 4px 8px;
+    }
+
+    .guest-card {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      animation: fadeUp .3s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .guest-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif Thai', serif;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .guest-avatar.yes {
+      background: #EAF3E7;
+      color: var(--green);
+    }
+
+    .guest-avatar.no {
+      background: #F7EDED;
+      color: var(--red);
+    }
+
+    .guest-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .guest-name {
+      font-family: 'Noto Serif Thai', serif;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guest-status {
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .guest-status.yes { color: var(--green); }
+    .guest-status.no  { color: var(--red); }
+
+    .guest-count {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 5px 10px;
+      flex-shrink: 0;
+    }
+
+    .guest-count .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .guest-count .unit {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* ── Empty / Loading state ── */
+    .state-box {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--muted);
+    }
+
+    .state-box svg { margin-bottom: 12px; opacity: .4; }
+
+    .state-box p { font-size: 14px; line-height: 1.6; }
+
+    /* ── Last updated ── */
+    .last-updated {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted2);
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="eyebrow">งานทำบุญขึ้นบ้านใหม่</div>
+    <h1>รายชื่อแขกผู้มีเกียรติ</h1>
+  </header>
+
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-num coming" id="sYesPeople">–</div>
+      <div class="stat-label">กลุ่มที่มา</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num total" id="sYesCount">–</div>
+      <div class="stat-label">ท่านที่มา</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num not-coming" id="sNoPeople">–</div>
+      <div class="stat-label">ไม่สะดวก</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="all">ทั้งหมด</button>
+      <button class="tab" data-filter="yes">มาร่วมงาน</button>
+      <button class="tab" data-filter="no">ไม่สะดวก</button>
+    </div>
+    <button class="btn-refresh" id="btnRefresh">
+      <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+      รีเฟรช
+    </button>
+  </div>
+
+  <div class="list-wrap" id="listWrap">
+    <div class="state-box">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <p>กำลังโหลดรายชื่อ...</p>
+    </div>
+  </div>
+
+  <div class="last-updated" id="lastUpdated"></div>
+
+  <script>
+    const API_URL = 'https://online-node-api.onrender.com/guest';
+    let allGuests = [];
+    let currentFilter = 'all';
+
+    function getInitial(name) {
+      return name ? name.trim().charAt(0).toUpperCase() : '?';
+    }
+
+    function formatTime(d) {
+      return d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function updateStats(guests) {
+      const coming = guests.filter(g => g.isComing);
+      const notComing = guests.filter(g => !g.isComing);
+      document.getElementById('sYesPeople').textContent = coming.length;
+      document.getElementById('sYesCount').textContent = coming.reduce((s, g) => s + (g.count || 0), 0);
+      document.getElementById('sNoPeople').textContent = notComing.length;
+    }
+
+    function renderList(guests) {
+      const wrap = document.getElementById('listWrap');
+
+      const filtered = currentFilter === 'all' ? guests
+        : currentFilter === 'yes' ? guests.filter(g => g.isComing)
+        : guests.filter(g => !g.isComing);
+
+      if (filtered.length === 0) {
+        wrap.innerHTML = `
+          <div class="state-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>
+            </svg>
+            <p>ยังไม่มีรายชื่อ</p>
+          </div>`;
+        return;
+      }
+
+      const coming = filtered.filter(g => g.isComing);
+      const notComing = filtered.filter(g => !g.isComing);
+
+      let html = '';
+
+      if (coming.length > 0) {
+        html += `<div class="section-title">มาร่วมงาน (${coming.length} กลุ่ม)</div>`;
+        coming.forEach((g, i) => {
+          html += `
+          <div class="guest-card" style="animation-delay:${i * 40}ms">
+            <div class="guest-avatar yes">${getInitial(g.name)}</div>
+            <div class="guest-info">
+              <div class="guest-name">${escapeHtml(g.name)}</div>
+              <div class="guest-status yes">ยืนยันเข้าร่วมงาน</div>
+            </div>
+            <div class="guest-count">
+              <span class="num">${g.count || 1}</span>
+              <span class="unit">ท่าน</span>
+            </div>
+          </div>`;
+        });
+      }
+
+      if (notComing.length > 0) {
+        html += `<div class="section-title">ไม่สะดวกเข้าร่วม (${notComing.length} กลุ่ม)</div>`;
+        notComing.forEach((g, i) => {
+          html += `
+          <div class="guest-card" style="animation-delay:${(coming.length + i) * 40}ms">
+            <div class="guest-avatar no">${getInitial(g.name)}</div>
+            <div class="guest-info">
+              <div class="guest-name">${escapeHtml(g.name)}</div>
+              <div class="guest-status no">ไม่สะดวกเข้าร่วม</div>
+            </div>
+            <div class="guest-count">
+              <span class="num">${g.count || 1}</span>
+              <span class="unit">ท่าน</span>
+            </div>
+          </div>`;
+        });
+      }
+
+      wrap.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function loadGuests() {
+      const btn = document.getElementById('btnRefresh');
+      btn.classList.add('spinning');
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('API error');
+        const raw = await res.json();
+        allGuests = Array.isArray(raw) ? raw : (raw.data || raw.guests || raw.result || []);
+        allGuests.sort((a, b) => {
+          if (a.isComing !== b.isComing) return a.isComing ? -1 : 1;
+          return String(a.name).localeCompare(String(b.name), 'th');
+        });
+        updateStats(allGuests);
+        renderList(allGuests);
+        document.getElementById('lastUpdated').textContent =
+          'อัปเดตล่าสุด ' + formatTime(new Date());
+      } catch (e) {
+        document.getElementById('listWrap').innerHTML = `
+          <div class="state-box">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <p>โหลดข้อมูลไม่สำเร็จ<br>กรุณากดรีเฟรชอีกครั้ง</p>
+          </div>`;
+      } finally {
+        btn.classList.remove('spinning');
+      }
+    }
+
+    // Filter tabs
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        renderList(allGuests);
+      });
+    });
+
+    document.getElementById('btnRefresh').addEventListener('click', loadGuests);
+
+    loadGuests();
+  </script>
+</body>
+</html>
