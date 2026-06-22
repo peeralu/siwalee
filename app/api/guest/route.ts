@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
-import { clampCount, getDb, rowToGuest, type GuestRow } from '@/lib/db';
+import { clampCount, docToGuest, getGuests, type GuestDoc } from '@/lib/db';
+import type { WithId } from 'mongodb';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const rows = getDb().prepare('SELECT * FROM guests ORDER BY id').all() as GuestRow[];
-  return NextResponse.json(rows.map(rowToGuest));
+  const guests = await getGuests();
+  const docs = await guests.find().sort({ _id: 1 }).toArray();
+  return NextResponse.json(docs.map(docToGuest));
 }
 
 export async function POST(req: Request) {
@@ -15,32 +17,33 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'name is required' }, { status: 400 });
   }
   const count = clampCount(body?.count ?? 1);
-  const isComing = body?.isComing ? 1 : 0;
+  const isComing = !!body?.isComing;
+  const now = new Date();
 
-  const db = getDb();
-  // One RSVP per name: resubmitting the same name updates instead of duplicating.
-  const existing = db
-    .prepare('SELECT * FROM guests WHERE name = ? COLLATE NOCASE')
-    .get(name) as GuestRow | undefined;
+  const guests = await getGuests();
+  // One RSVP per name (case-insensitive): resubmitting the same name updates the
+  // existing doc instead of duplicating.
+  const result = await guests.findOneAndUpdate(
+    { name },
+    {
+      $set: { name, count, isComing, updatedAt: now },
+      $setOnInsert: { createdAt: now },
+    },
+    {
+      upsert: true,
+      returnDocument: 'after',
+      collation: { locale: 'en', strength: 2 },
+      includeResultMetadata: true,
+    },
+  );
 
-  let id: number;
-  if (existing) {
-    db.prepare(
-      "UPDATE guests SET name = ?, count = ?, is_coming = ?, updated_at = datetime('now') WHERE id = ?",
-    ).run(name, count, isComing, existing.id);
-    id = existing.id;
-  } else {
-    const result = db
-      .prepare('INSERT INTO guests (name, count, is_coming) VALUES (?, ?, ?)')
-      .run(name, count, isComing);
-    id = Number(result.lastInsertRowid);
-  }
-
-  const row = db.prepare('SELECT * FROM guests WHERE id = ?').get(id) as GuestRow;
-  return NextResponse.json(rowToGuest(row), { status: existing ? 200 : 201 });
+  const doc = result.value as WithId<GuestDoc>;
+  const created = !!result.lastErrorObject?.upserted;
+  return NextResponse.json(docToGuest(doc), { status: created ? 201 : 200 });
 }
 
 export async function DELETE() {
-  getDb().prepare('DELETE FROM guests').run();
+  const guests = await getGuests();
+  await guests.deleteMany({});
   return NextResponse.json({ ok: true });
 }

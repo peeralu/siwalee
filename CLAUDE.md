@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Next.js website for a Thai housewarming ceremony (งานทำบุญขึ้นบ้านใหม่) at Siwalee Bangna km.13, on Saturday 18 July 2026 (พ.ศ. 2569). All content is in Thai. App Router + TypeScript, with built-in API routes backed by SQLite — requires a Node server (`next start`); it is NOT a static export. No test suite or linter is configured.
+Next.js website for a Thai housewarming ceremony (งานทำบุญขึ้นบ้านใหม่) at Siwalee Bangna km.13, on Saturday 18 July 2026 (พ.ศ. 2569). All content is in Thai. App Router + TypeScript, with built-in API routes backed by a hosted MongoDB (Atlas) — requires a Node server (`next start`); it is NOT a static export. No test suite or linter is configured.
 
 ## Commands
 
@@ -14,27 +14,28 @@ npm run build   # type-check + production build
 npm start       # serve the production build
 ```
 
-The SQLite database is created on first API call at `data/guests.db` (gitignored). Delete that file to reset all RSVPs.
+RSVP data lives in a hosted MongoDB (Atlas), so the app is stateless — no local DB file. The connection string is read from `MONGODB_URI` (and optional `MONGODB_DB`, default `siwalee`) in the environment. For local dev, copy `.env.example` → `.env.local` (gitignored) and fill it in; Next loads `.env.local` automatically. To reset all RSVPs, `DELETE /api/guest` (the admin panel's "ล้างทั้งหมด") or drop the `guests` collection. Running via Docker: `docker compose up -d --build` injects `.env.local` into the container.
 
 ## Architecture
 
-Two pages sharing the internal REST API (`lib/api.ts` exports `API_URL = '/api/guest'`):
+Three pages sharing the internal REST API (`lib/api.ts` exports `API_URL = '/api/guest'`):
 
 - **`/`** (`app/page.tsx` → `app/InvitationPage.tsx`) — guest-facing invitation: intro, full-viewport hero, light editorial RSVP section (two-column: heading + live attendee counter left, form card right) with gold-gradient confirm button, photo strip/collage/gallery with a shared lightbox, schedule timeline, Google Maps embed, footer.
-- **`/guests`** (`app/guests/page.tsx` → `app/guests/GuestsPage.tsx`) — host-facing dashboard: stats (groups coming / total people / not coming), filter tabs, refresh button.
+- **`/guests`** (`app/guests/page.tsx` → `app/guests/GuestsPage.tsx`) — host-facing read-only dashboard: stats (groups coming / total people / not coming), filter tabs, refresh button.
+- **`/manage`** (`app/manage/page.tsx` → `app/manage/ManagePage.tsx`) — host-facing editor: search/filter, add (POST), inline edit name/count/isComing (PUT), and delete (DELETE) against the live database. CSS classes are prefixed `mng-` to stay disjoint.
 
-Each page route is a thin server component (metadata + CSS import) wrapping a `'use client'` component that holds all state. Page CSS is plain global CSS imported per route (`app/invitation.css`, `app/guests/guests.css`); shared variables/reset live in `app/globals.css`. Class names are mostly disjoint between the two pages — keep it that way (e.g., the guests page uses the `fadeUpCard` keyframe to avoid clashing with the invitation's `fadeUp`).
+Each page route is a thin server component (metadata + CSS import) wrapping a `'use client'` component that holds all state. Page CSS is plain global CSS imported per route (`app/invitation.css`, `app/guests/guests.css`, `app/manage/manage.css`); shared variables/reset live in `app/globals.css`. Class names are mostly disjoint between the pages — keep it that way (e.g., the guests page uses the `fadeUpCard` keyframe to avoid clashing with the invitation's `fadeUp`).
 
-### API + SQLite
+### API + MongoDB
 
-Route handlers in `app/api/guest/` persist to SQLite via `better-sqlite3` (`lib/db.ts` — connection cached on `globalThis` to survive dev hot reloads, WAL mode, table auto-created):
+Route handlers in `app/api/guest/` persist to MongoDB via the `mongodb` driver v6 (`lib/db.ts` — the `connect()` promise is cached on `globalThis` so dev hot reloads and serverless warm invocations reuse one connection pool). Collection: `guests`. Documents: `{ _id, name, count, isComing, createdAt, updatedAt }`.
 
-- `GET /api/guest` — list all guests as `[{ id, name, count, isComing }]`.
-- `POST /api/guest` — create RSVP `{ name, count, isComing }`. Upserts by name (COLLATE NOCASE): resubmitting the same name updates the row instead of duplicating. 400 if name missing.
-- `PUT /api/guest/:id` — partial update (name/count/isComing); 404 if not found.
-- `DELETE /api/guest/:id` — delete one; `DELETE /api/guest` — wipe all (used by the admin panel's "ล้างทั้งหมด", which now clears the database, not just localStorage).
+- `GET /api/guest` — list all guests as `[{ id, name, count, isComing }]` (`id` is the `_id` ObjectId as a string).
+- `POST /api/guest` — create RSVP `{ name, count, isComing }`. Upserts by name, case-insensitive via collation `{ locale: 'en', strength: 2 }`: resubmitting the same name updates the doc instead of duplicating. 201 on insert, 200 on update, 400 if name missing.
+- `PUT /api/guest/:id` — partial update (name/count/isComing); 404 if not found **or if the id is not a valid ObjectId** (so stale numeric ids from the old SQLite schema fall through to the client's POST fallback).
+- `DELETE /api/guest/:id` — delete one; `DELETE /api/guest` — wipe all (used by the admin panel's "ล้างทั้งหมด").
 
-`count` is clamped to 1–30 server-side (`clampCount`). The DB stores `is_coming` as 0/1; `rowToGuest()` maps rows to the client shape. The attendee counter sums `count` over guests where `isComing` is true. On the client, if a PUT to a remembered id returns 404 (stale localStorage after a server wipe), the form falls back to POST.
+`count` is clamped to 1–30 server-side (`clampCount`). `isComing` is stored as a native boolean; `docToGuest()` maps a doc to the client shape (stringifying `_id` → `id`). The attendee counter sums `count` over guests where `isComing` is true. On the client, if a PUT to a remembered id returns 404 (stale localStorage, or a deleted/wiped doc), the form falls back to POST.
 
 ### localStorage conventions (InvitationPage)
 

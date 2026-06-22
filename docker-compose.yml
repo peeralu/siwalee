@@ -1,0 +1,19 @@
+# Runs the site against a hosted MongoDB (Atlas). No volume needed — all RSVP
+# data lives in the cloud database, so containers are fully stateless.
+#
+#   1. put your connection string in .env.local (see .env.example)
+#   2. docker compose up -d --build
+#
+# .env.local is injected into the container at runtime via env_file (it is
+# gitignored and excluded from the image, so the secret never lands in git or
+# an image layer).
+
+services:
+  web:
+    build: .
+    image: siwalee
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local

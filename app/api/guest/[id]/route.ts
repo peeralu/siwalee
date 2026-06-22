@@ -1,19 +1,20 @@
 import { NextResponse } from 'next/server';
-import { clampCount, getDb, rowToGuest, type GuestRow } from '@/lib/db';
+import { ObjectId } from 'mongodb';
+import { clampCount, docToGuest, getGuests } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const guestId = Number(id);
-  if (!Number.isInteger(guestId)) {
-    return NextResponse.json({ error: 'invalid id' }, { status: 400 });
+  // Treat an unrecognizable id as "not found" so the client falls back to POST
+  // (e.g. stale numeric ids left in localStorage by the old SQLite schema).
+  if (!ObjectId.isValid(id)) {
+    return NextResponse.json({ error: 'not found' }, { status: 404 });
   }
+  const oid = new ObjectId(id);
 
-  const db = getDb();
-  const existing = db.prepare('SELECT * FROM guests WHERE id = ?').get(guestId) as
-    | GuestRow
-    | undefined;
+  const guests = await getGuests();
+  const existing = await guests.findOne({ _id: oid });
   if (!existing) {
     return NextResponse.json({ error: 'not found' }, { status: 404 });
   }
@@ -22,24 +23,24 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
   const name =
     typeof body?.name === 'string' && body.name.trim() ? body.name.trim() : existing.name;
   const count = clampCount(body?.count ?? existing.count);
-  const isComing = body?.isComing === undefined ? existing.is_coming : body.isComing ? 1 : 0;
+  const isComing = body?.isComing === undefined ? existing.isComing : !!body.isComing;
 
-  db.prepare(
-    "UPDATE guests SET name = ?, count = ?, is_coming = ?, updated_at = datetime('now') WHERE id = ?",
-  ).run(name, count, isComing, guestId);
+  await guests.updateOne(
+    { _id: oid },
+    { $set: { name, count, isComing, updatedAt: new Date() } },
+  );
 
-  const row = db.prepare('SELECT * FROM guests WHERE id = ?').get(guestId) as GuestRow;
-  return NextResponse.json(rowToGuest(row));
+  return NextResponse.json(docToGuest({ ...existing, name, count, isComing }));
 }
 
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const guestId = Number(id);
-  if (!Number.isInteger(guestId)) {
-    return NextResponse.json({ error: 'invalid id' }, { status: 400 });
+  if (!ObjectId.isValid(id)) {
+    return NextResponse.json({ error: 'not found' }, { status: 404 });
   }
-  const result = getDb().prepare('DELETE FROM guests WHERE id = ?').run(guestId);
-  if (result.changes === 0) {
+  const guests = await getGuests();
+  const result = await guests.deleteOne({ _id: new ObjectId(id) });
+  if (result.deletedCount === 0) {
     return NextResponse.json({ error: 'not found' }, { status: 404 });
   }
   return NextResponse.json({ ok: true });

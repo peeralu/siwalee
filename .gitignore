@@ -5,8 +5,8 @@
 /.next/
 /out/
 
-# sqlite database
-/data
+# local env files (secrets — MONGODB_URI lives here)
+.env*.local
 
 # misc
 .DS_Store

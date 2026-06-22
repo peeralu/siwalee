@@ -1,51 +1,56 @@
-import Database from 'better-sqlite3';
-import fs from 'fs';
-import path from 'path';
+import { MongoClient, type Collection } from 'mongodb';
 
-export type GuestRow = {
-  id: number;
+// One RSVP document per guest. Mongo generates _id (ObjectId); the client sees
+// it as a string `id`.
+export type GuestDoc = {
   name: string;
   count: number;
-  is_coming: 0 | 1;
-  created_at: string;
-  updated_at: string;
+  isComing: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 };
 
-export function rowToGuest(row: GuestRow) {
+export type Guest = {
+  id: string;
+  name: string;
+  count: number;
+  isComing: boolean;
+};
+
+export function docToGuest(doc: GuestDoc & { _id: { toString(): string } }): Guest {
   return {
-    id: row.id,
-    name: row.name,
-    count: row.count,
-    isComing: !!row.is_coming,
+    id: doc._id.toString(),
+    name: doc.name,
+    count: doc.count,
+    isComing: doc.isComing,
   };
-}
-
-// Cache on globalThis so dev-server hot reloads reuse one connection.
-const globalForDb = globalThis as unknown as { __guestDb?: Database.Database };
-
-export function getDb(): Database.Database {
-  if (!globalForDb.__guestDb) {
-    const dataDir = path.join(process.cwd(), 'data');
-    fs.mkdirSync(dataDir, { recursive: true });
-    const db = new Database(path.join(dataDir, 'guests.db'));
-    db.pragma('journal_mode = WAL');
-    db.exec(`
-      CREATE TABLE IF NOT EXISTS guests (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        count INTEGER NOT NULL DEFAULT 1,
-        is_coming INTEGER NOT NULL DEFAULT 1,
-        created_at TEXT NOT NULL DEFAULT (datetime('now')),
-        updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-      )
-    `);
-    globalForDb.__guestDb = db;
-  }
-  return globalForDb.__guestDb;
 }
 
 export function clampCount(value: unknown): number {
   const n = Math.trunc(Number(value));
   if (!Number.isFinite(n)) return 1;
   return Math.min(Math.max(n, 1), 30);
+}
+
+const uri = process.env.MONGODB_URI;
+const dbName = process.env.MONGODB_DB || 'siwalee';
+
+// Cache the connect() promise on globalThis so dev hot-reloads and serverless
+// warm invocations reuse a single connection pool instead of dialing Atlas on
+// every request.
+const globalForMongo = globalThis as unknown as {
+  __guestClient?: Promise<MongoClient>;
+};
+
+function clientPromise(): Promise<MongoClient> {
+  if (!uri) throw new Error('MONGODB_URI is not set');
+  if (!globalForMongo.__guestClient) {
+    globalForMongo.__guestClient = new MongoClient(uri).connect();
+  }
+  return globalForMongo.__guestClient;
+}
+
+export async function getGuests(): Promise<Collection<GuestDoc>> {
+  const client = await clientPromise();
+  return client.db(dbName).collection<GuestDoc>('guests');
 }

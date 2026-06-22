@@ -1,7 +1,6 @@
 node_modules
 .next
 out
-data
 .git
 .gitignore
 *.tsbuildinfo
@@ -10,4 +9,9 @@ next-env.d.ts
 legacy
 Dockerfile
 .dockerignore
+docker-compose.yml
 npm-debug.log*
+
+# never bake env files / secrets into the image (injected at runtime instead)
+.env
+.env*.local
