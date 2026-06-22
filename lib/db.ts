@@ -45,7 +45,14 @@ const globalForMongo = globalThis as unknown as {
 function clientPromise(): Promise<MongoClient> {
   if (!uri) throw new Error('MONGODB_URI is not set');
   if (!globalForMongo.__guestClient) {
-    globalForMongo.__guestClient = new MongoClient(uri).connect();
+    globalForMongo.__guestClient = new MongoClient(uri).connect().catch((err) => {
+      // Don't cache a failed connection — otherwise a transient failure (e.g.
+      // Atlas IP not yet allow-listed on first hit) poisons the cache and every
+      // later request 500s until the container restarts. Clear it so the next
+      // request retries.
+      globalForMongo.__guestClient = undefined;
+      throw err;
+    });
   }
   return globalForMongo.__guestClient;
 }
